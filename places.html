@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Места для нас — Дашуля и Я</title>
+<meta name="description" content="Красивые места Калининграда и области, куда стоит съездить вдвоём">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .place-icon{width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg, #141a44, #0a0e28);}
+  .place-icon svg{width:44%; height:44%; fill:none; stroke:var(--gold); stroke-width:1.15; opacity:.9;}
+  .card .card-tag.dist{color:var(--lavender);}
+</style>
+</head>
+<body>
+
+<canvas id="sky-bg"></canvas>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="vignette"></div>
+<svg id="grain" xmlns="http://www.w3.org/2000/svg">
+  <filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#grainFilter)"/>
+</svg>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav class="site-nav" aria-label="Навигация по сайту">
+  <a href="index.html">Карта</a>
+  <a href="love.html">Любовь</a>
+  <a href="places.html" class="active">Места</a>
+  <a href="restaurants.html">Рестораны</a>
+</nav>
+
+<div class="content">
+
+  <section class="page-hero">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="star-glyph">✧</span> Куда поехать вдвоём</div>
+    <h1 class="reveal d1">Места нашего города</h1>
+    <p class="sub reveal d2">Калининград и область коллекция мест,где хорошо просто идти рядом и молчать,или наоборот говорить обо всём на свете</p>
+  </section>
+
+  <section>
+    <div class="eyebrow reveal"><span class="star-glyph">✧</span> В черте города</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.6vw,34px); max-width:600px; margin-bottom:36px;">Романтика на расстоянии одной прогулки</h2>
+
+    <div class="card-grid">
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/cathedral.jpg" alt="Кафедральный собор на острове Канта"></div>
+        <div class="card-body">
+          <span class="card-tag">Остров Канта</span>
+          <h3>Кафедральный собор</h3>
+          <p>Готический собор XIV века на острове Канта визитная карточка города. Южную набережную здесь официально называют «зоной поцелуев»: можно гулять, читать у воды из уличной библиотеки и слушать орган по вечерам. Здесь мы уже были,но неплохо было бы освежить память</p>
+          <div class="card-meta">лучшее время закат,когда набережная пустеет</div>
+        </div>
+      </div>
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/fish-village.jpg" alt="Рыбная деревня"></div>
+        <div class="card-body">
+          <span class="card-tag">Центр</span>
+          <h3>Рыбная деревня</h3>
+          <p>Стилизованная под старый Кёнигсберг набережная с разноцветными домиками, маяком и видом на Преголю. Хорошо приходить вечером, когда зажигаются фонари.</p>
+          <div class="card-meta">рядом остров Канта,можно совместить,там реально прикольно</div>
+        </div>
+      </div>
+
+      <div class="card reveal d2">
+        <div class="card-img"><img src="images/upper-lake.jpg" alt="Верхнее озеро"></div>
+        <div class="card-body">
+          <span class="card-tag">Центр</span>
+          <h3>Верхнее озеро</h3>
+          <p>Набережная с лодочной станцией прямо в центре города. Можно взять лодку и просто грести без цели — или сесть на скамейку и смотреть на воду.</p>
+          <div class="card-meta">летом прокат лодок и катамаранов,недавно ты предлагала,может попробуем?</div>
+        </div>
+      </div>
+
+      <div class="card reveal d2">
+        <div class="card-img"><img src="images/castle-pond.jpg" alt="Замковый пруд"></div>
+        <div class="card-body">
+          <span class="card-tag">Центр</span>
+          <h3>Замковый пруд</h3>
+          <p>Тихий пруд с тремя мостиками и ивами у воды. Здесь стоит бронзовая скульптура семьи на скамейке работы Ивана Мельникова — милая деталь для прогулки.</p>
+          <div class="card-meta">спокойнее всего вечером,можно будет сходить</div>
+        </div>
+      </div>
+
+      <div class="card reveal d3">
+        <div class="card-img"><img src="images/lovers-bridge.jpg" alt="Мост влюблённых"></div>
+        <div class="card-body">
+          <span class="card-tag">Хуфен</span>
+          <h3>Мост влюблённых</h3>
+          <p>Небольшой железобетонный мостик 1914 года через Парковый ручей на улице Брамса, украшенный барельефами с путти и цветочными гирляндами. Название вернулось в 2019 году — маленькое, но атмосферное место.</p>
+          <div class="card-meta">тихая улица,мало туристов,ты хотела повесить замочек,я тоже хочу,давай повесим вместе?</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow reveal"><span class="star-glyph">✧</span> На день выезда</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.6vw,34px); max-width:600px; margin-bottom:36px;">Стоит выделить целый день</h2>
+
+    <div class="card-grid">
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/curonian-spit.jpg" alt="Куршская коса"></div>
+        <div class="card-body">
+          <span class="card-tag dist">~40 км</span>
+          <h3>Куршская коса</h3>
+          <p>Национальный парк с огромными дюнами, Танцующим лесом и смотровыми площадками на дюне Эфа. В мае некоторые участки покрываются ковром из полевых цветов — особенно красиво.</p>
+          <div class="card-meta">возьмите воду и удобную обувь для дюн,давай сгоняем,там оч классно</div>
+        </div>
+      </div>
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/zelenogradsk.jpg" alt="Зеленоградск"></div>
+        <div class="card-body">
+          <span class="card-tag dist">~35 км</span>
+          <h3>Зеленоградск</h3>
+          <p>Уютный курортный городок у моря, ставший «городом котов» — граффити, скульптуры и даже котовский светофор. Долгий променад вдоль пляжа и старая немецкая архитектура.</p>
+          <div class="card-meta">на набережной хорошо встречать рассвет,никогда не были там именно вдвоем,кажется стоит попробовать</div>
+        </div>
+      </div>
+
+      <div class="card reveal d2">
+        <div class="card-img"><img src="images/svetlogorsk.jpg" alt="Светлогорск"></div>
+        <div class="card-body">
+          <span class="card-tag dist">~45 км</span>
+          <h3>Светлогорск</h3>
+          <p>Бывший Раушен — курорт у обрыва с видом на море, канатная дорога от центра к пляжу, скульптура «Нимфа» и уютные виллы среди сосен.</p>
+          <div class="card-meta">хорошо совместить с закатом на пляже,собирались съездить но че то не получилось,попробуем еще раз?</div>
+        </div>
+      </div>
+
+      <div class="card reveal d2">
+        <div class="card-img"><img src="images/baltiysk.jpg" alt="Балтийск"></div>
+        <div class="card-body">
+          <span class="card-tag dist">~50 км</span>
+          <h3>Балтийск</h3>
+          <p>Самый западный город России: старый маяк, форт Западный и набережная с видом на пролив, где швартуются корабли. Атмосфера конца земли — по-своему романтично.</p>
+          <div class="card-meta">маяк и форт можно совместить за один день</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="source-note reveal d3">Расстояния указаны приблизительно от центра Калининграда часы работы отдельных площадок и смотровых лучше уточнять перед поездкой</p>
+  </section>
+
+  <section class="closing">
+    <p class="big reveal">Карта города большая мы только начали её проходить вдвоём</p>
+    <div class="signature reveal d1">всегда твой Заяц</div>
+    <div class="credit">карта нашего неба · страница третья</div>
+  </section>
+
+</div>
+
+<script src="shared.js"></script>
+</body>
+</html>

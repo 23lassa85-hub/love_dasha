@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Что такое любовь — Дашуля и Я</title>
+<meta name="description" content="Размышление о том,что такое любовь">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .lang-card .lang-icon{width:38px; height:38px; margin-bottom:16px; color:var(--gold);}
+  .lang-card .lang-icon svg{width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.3;}
+
+  .quote-strip{
+    margin-top:8px; display:flex; flex-direction:column; gap:26px;
+  }
+  .quote-line{
+    font-family:var(--display); font-style:italic; font-size:clamp(20px,2.8vw,27px);
+    color:var(--cream); padding-left:26px; border-left:1px solid var(--line);
+    max-width:640px;
+  }
+
+  .us-panel{
+    margin-top:20px; border:1px solid var(--line-soft); border-radius:10px;
+    padding:clamp(28px,5vw,52px); background:linear-gradient(180deg, rgba(232,183,93,.05), transparent);
+  }
+  .us-panel p{color:var(--cream-dim); font-size:19px; margin:0 0 16px;}
+  .us-panel p:last-child{margin-bottom:0;}
+  .us-panel strong{color:var(--gold); font-weight:600;}
+
+  .wiki-note{
+    margin-top:44px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    font-family:var(--ui); font-size:13.5px; color:var(--cream-dim);
+    border-top:1px solid var(--line-soft); padding-top:28px;
+  }
+  .wiki-note a{
+    color:var(--gold); text-decoration:none; border-bottom:1px solid var(--line);
+    padding-bottom:1px; transition:border-color .3s ease;
+  }
+  .wiki-note a:hover{border-color:var(--gold);}
+</style>
+</head>
+<body>
+
+<canvas id="sky-bg"></canvas>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="vignette"></div>
+<svg id="grain" xmlns="http://www.w3.org/2000/svg">
+  <filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#grainFilter)"/>
+</svg>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav class="site-nav" aria-label="Навигация по сайту">
+  <a href="index.html">Карта</a>
+  <a href="love.html" class="active">Любовь</a>
+  <a href="places.html">Места</a>
+  <a href="restaurants.html">Рестораны</a>
+</nav>
+
+<div class="content">
+
+  <section class="page-hero">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="star-glyph">✧</span> Немного философии</div>
+    <h1 class="reveal d1">Что такое любовь</h1>
+    <p class="sub reveal d2">Об этом писали философы,поэты и учёные и всё равно каждая пара отвечает на этот вопрос заново,по своему.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow reveal"><span class="star-glyph">✧</span> Если коротко</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.6vw,34px); max-width:680px; margin-bottom:24px;">Любовь это не чувство,которое просто случается это то,что выбирают каждый день</h2>
+    <div class="us-panel reveal d1">
+      <p>Психологи обычно выделяют в любви несколько слоёв сразу: <strong>влечение</strong> то самое волнение и притяжение к человеку; <strong>близость</strong> доверие,тепло,ощущение «я тебя знаю по-настоящему» и <strong>обязательство</strong> осознанное решение оставаться рядом даже тогда,когда влечение и близость проходят проверку временем,ссорами или расстоянием</p>
+      <p>Пока есть все три слоя это то самое зрелое чувство когда остаётся только влечение это скорее увлечённость когда только обязательство это уже привычка по настоящему крепкие пары строят так,чтобы все три части подпитывали друг друга: чтобы близость рождала доверие,а доверие желание оставаться вместе, даже когда сложно</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow reveal"><span class="star-glyph">✧</span> Пять языков любви</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.6vw,34px); max-width:600px; margin-bottom:12px;">У любви есть разные «диалекты» и полезно знать,на каком говорит именно ваш человек</h2>
+    <p class="reveal d1" style="color:var(--cream-dim); max-width:560px; margin-bottom:8px;">Это популярная модель психолога Гэри Чепмена: у каждого человека есть предпочитаемый способ и чувствовать любовь,и выражать её</p>
+
+    <div class="card-grid" style="margin-top:32px;">
+      <div class="card reveal d1 lang-card" style="padding:26px 24px;">
+        <div class="lang-icon"><svg viewBox="0 0 40 40"><path d="M8 14h24M8 20h18M8 26h12"/></svg></div>
+        <h3 style="font-size:19px;">Слова поддержки</h3>
+        <p>Комплименты,слова «я горжусь тобой»,искреннее «спасибо» то, что слышно и запоминается надолго</p>
+      </div>
+      <div class="card reveal d1 lang-card" style="padding:26px 24px;">
+        <div class="lang-icon"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><path d="M20 12v8l6 4"/></svg></div>
+        <h3 style="font-size:19px;">Время вместе</h3>
+        <p>Не просто рядом,а по настоящему вместе без телефонов,с полным вниманием друг к другу</p>
+      </div>
+      <div class="card reveal d2 lang-card" style="padding:26px 24px;">
+        <div class="lang-icon"><svg viewBox="0 0 40 40"><path d="M20 32C10 24 6 17 10 12c3-3 8-2 10 2 2-4 7-5 10-2 4 5 0 12-10 20Z"/></svg></div>
+        <h3 style="font-size:19px;">Помощь делом</h3>
+        <p>Взять на себя часть забот,помочь без просьбы иногда это говорит громче любых слов</p>
+      </div>
+      <div class="card reveal d2 lang-card" style="padding:26px 24px;">
+        <div class="lang-icon"><svg viewBox="0 0 40 40"><path d="M20 6v6M20 28v6M6 20h6M28 20h6M11 11l4 4M25 25l4 4M29 11l-4 4M15 25l-4 4"/></svg></div>
+        <h3 style="font-size:19px;">Подарки</h3>
+        <p>Необязательно дорогие важен сам жест: «я думал о тебе и хотел это подарить»</p>
+      </div>
+      <div class="card reveal d3 lang-card" style="padding:26px 24px;">
+        <div class="lang-icon"><svg viewBox="0 0 40 40"><path d="M8 20c4-6 8-6 12 0s8 6 12 0"/></svg></div>
+        <h3 style="font-size:19px;">Прикосновения</h3>
+        <p>Объятия,рука в руке,поддержка без слов язык,который понятен без перевода</p>
+      </div>
+    </div>
+
+    <div class="wiki-note reveal d2">
+      <span>Хочется более академичный взгляд на вопрос?</span>
+      <a href="https://ru.wikipedia.org/wiki/Любовь" target="_blank" rel="noopener">Открыть статью «Любовь» в Википедии →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow reveal"><span class="star-glyph">✧</span> А что для нас</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.6vw,34px); max-width:600px; margin-bottom:24px;">Если своими словами,вот что любовь значит для меня и тебя</h2>
+    <div class="us-panel reveal d1">
+      <p>Любовь это когда ты стеснялась абсолютно всего,а рядом со мной постепенно перестала не потому что я заставлял,а потому что стало безопасно быть собой</p>
+      <p>Это когда за одним случайным движением например взять не ту руку стоит больше искренности,чем за сотней спланированных слов,даже если это случайность</p>
+      <p>Это когда я горжусь не только тем,какая ты рядом со мной,но и тем,кем ты становишься сама дизайнером,человеком со своими целями,которые ты не боишься перед собой ставить</p>
+      <p>Это когда через многое прошли и не разошлись,а стали крепче не потому что было легко,а потому что оба этого хотели</p>
+      <p>Вот и весь секрет,наверное любовь это не идеальные люди без разногласий это два человека,которые каждый раз выбирают разбираться,а не уходить</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <p class="big reveal">Есть много определений любви моё это ты</p>
+    <div class="signature reveal d1">всегда твой Дмитрий Сачек Андреевич</div>
+    <div class="credit">карта нашего неба · страница вторая</div>
+  </section>
+
+</div>
+
+<script src="shared.js"></script>
+</body>
+</html>

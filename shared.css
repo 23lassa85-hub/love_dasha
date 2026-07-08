@@ -1,0 +1,156 @@
+/* ============ Shared styles — «карта звёзд» ============ */
+:root{
+  --bg-deep:#05071a;
+  --bg-mid:#0b0f2e;
+  --bg-mid2:#111739;
+  --gold:#e8b75d;
+  --gold-soft:#c99a4a;
+  --rose:#f2c4b3;
+  --cream:#f5f1e8;
+  --cream-dim:#cfc9ba;
+  --lavender:#9089c9;
+  --line:rgba(232,183,93,0.28);
+  --line-soft:rgba(245,241,232,0.12);
+  --display:'Playfair Display', serif;
+  --body:'Cormorant Garamond', serif;
+  --ui:'Inter', sans-serif;
+  --max:1080px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg-deep); color:var(--cream);
+  font-family:var(--body); font-size:19px; line-height:1.6;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold); color:var(--bg-deep);}
+a{color:var(--gold);}
+h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; color:var(--cream);}
+.eyebrow{
+  font-family:var(--ui); font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.eyebrow::before{content:''; width:26px; height:1px; background:var(--gold); opacity:.7;}
+.star-glyph{color:var(--gold);}
+
+#sky-bg{position:fixed; inset:0; width:100%; height:100%; z-index:0;
+  background:radial-gradient(ellipse at 50% -10%, var(--bg-mid2) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);}
+.aurora{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+.aurora .blob{position:absolute; border-radius:50%; filter:blur(80px); mix-blend-mode:screen; opacity:.16; will-change:transform;}
+.aurora .b1{width:46vw; height:46vw; top:-12vw; left:-8vw; background:radial-gradient(circle, var(--gold) 0%, transparent 70%); animation:driftA 34s ease-in-out infinite;}
+.aurora .b2{width:38vw; height:38vw; top:30vh; right:-10vw; background:radial-gradient(circle, var(--lavender) 0%, transparent 70%); animation:driftB 40s ease-in-out infinite;}
+.aurora .b3{width:42vw; height:42vw; bottom:-14vw; left:20vw; background:radial-gradient(circle, var(--rose) 0%, transparent 70%); opacity:.10; animation:driftC 46s ease-in-out infinite;}
+@keyframes driftA{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(6vw,8vh) scale(1.15);} }
+@keyframes driftB{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-8vw,6vh) scale(1.1);} }
+@keyframes driftC{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(4vw,-6vh) scale(1.08);} }
+#vignette{position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(3,4,12,.5) 100%);}
+#grain{position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.045; mix-blend-mode:overlay;}
+.cursor-glow{position:fixed; top:0; left:0; width:420px; height:420px; z-index:1; pointer-events:none;
+  background:radial-gradient(circle, rgba(232,183,93,.14) 0%, rgba(232,183,93,0) 68%);
+  transform:translate(-50%,-50%); mix-blend-mode:screen; will-change:transform;}
+
+.content{position:relative; z-index:3; transform-style:preserve-3d; will-change:transform;}
+section{padding:min(12vh,120px) 24px; max-width:var(--max); margin:0 auto; position:relative;}
+
+/* ---------- site nav pill ---------- */
+.site-nav{
+  position:fixed; top:22px; left:22px; z-index:60; display:flex; gap:4px;
+  background:rgba(11,15,46,0.55); backdrop-filter:blur(8px);
+  border:1px solid var(--line); border-radius:999px; padding:6px; font-family:var(--ui);
+}
+.site-nav a{
+  color:var(--cream-dim); text-decoration:none; font-size:12px; letter-spacing:.04em;
+  padding:8px 14px; border-radius:999px; transition:all .3s ease; white-space:nowrap;
+}
+.site-nav a:hover{color:var(--cream); background:rgba(245,241,232,.06);}
+.site-nav a.active{color:var(--bg-deep); background:var(--gold); font-weight:600;}
+@media (max-width:640px){
+  .site-nav{top:14px; left:14px; right:14px; justify-content:center; overflow-x:auto;}
+  .site-nav a{padding:7px 10px; font-size:11px;}
+}
+
+/* ---------- page hero ---------- */
+.page-hero{min-height:52svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-top:120px;}
+.page-hero h1{font-size:clamp(38px,7vw,68px); line-height:1.05;}
+.page-hero .sub{margin-top:20px; font-size:clamp(17px,2.2vw,21px); color:var(--cream-dim); max-width:600px; font-style:italic;}
+
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+.reveal.d1.in{transition-delay:.1s;} .reveal.d2.in{transition-delay:.2s;} .reveal.d3.in{transition-delay:.3s;}
+
+/* ---------- generic cards ---------- */
+.card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; margin-top:20px;}
+.card{
+  border:1px solid var(--line-soft); border-radius:10px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(245,241,232,.035), rgba(245,241,232,.015));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease, border-color .4s ease;
+}
+.card:hover{transform:translateY(-6px); box-shadow:0 30px 60px -20px rgba(0,0,0,.55); border-color:var(--line);}
+.card .card-img{width:100%; aspect-ratio:4/3; overflow:hidden; background:#0d1130; position:relative;}
+.card .card-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s cubic-bezier(.2,.8,.2,1), filter .5s ease; filter:saturate(1.05) contrast(1.02);}
+.card:hover .card-img img{transform:scale(1.08);}
+.card .card-body{padding:22px 24px 26px;}
+.card .card-tag{font-family:var(--ui); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; display:block;}
+.card h3{font-size:22px; margin-bottom:10px;}
+.card p{color:var(--cream-dim); font-size:17px; margin:0;}
+.card .card-meta{margin-top:14px; font-family:var(--ui); font-size:12px; color:var(--lavender); letter-spacing:.03em;}
+
+.closing{text-align:center; padding-bottom:min(16vh,160px); padding-top:min(10vh,100px);}
+.closing .big{font-size:clamp(24px,4vw,34px); max-width:640px; margin:0 auto 24px; line-height:1.3; font-style:italic; color:var(--cream-dim);}
+.closing .signature{font-family:var(--display); font-style:italic; color:var(--gold); font-size:24px;}
+.credit{margin-top:50px; font-family:var(--ui); font-size:10.5px; letter-spacing:.1em; color:rgba(245,241,232,.28);}
+
+.source-note{font-family:var(--ui); font-size:11px; color:rgba(245,241,232,.35); margin-top:36px; text-align:center;}
+.source-note a{color:rgba(232,183,93,.6);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .reveal{transition:none; opacity:1; transform:none;}
+  .aurora .blob{animation:none;}
+  .cursor-glow{display:none;}
+}
+@media (pointer:coarse){ .cursor-glow{display:none;} }
+
+/* ============ Responsive breakpoints ============ */
+
+/* Tablet / small laptop */
+@media (max-width:900px){
+  section{padding:min(10vh,90px) 22px;}
+  .card-grid{gap:22px;}
+  .page-hero{padding-top:118px;}
+}
+
+/* Phones (landscape & large) */
+@media (max-width:640px){
+  body{font-size:17.5px;}
+  section{padding:70px 18px;}
+  .page-hero{min-height:auto; padding-top:126px; padding-bottom:40px;}
+  .page-hero h1{font-size:clamp(32px,9vw,52px);}
+  .page-hero .sub{font-size:clamp(15.5px,4vw,18px);}
+  .card-grid{grid-template-columns:1fr; gap:20px;}
+  .card .card-body{padding:18px 18px 20px;}
+  .card h3{font-size:20px;}
+  .card p{font-size:16px;}
+  .closing{padding-bottom:min(20vh,150px); padding-top:min(8vh,70px);}
+  .closing .big{font-size:clamp(20px,6vw,26px);}
+  .us-panel{padding:22px 18px;}
+  .quote-line{padding-left:18px; font-size:clamp(18px,5vw,22px);}
+  .lang-card{padding:20px 18px !important;}
+  .wiki-note{flex-direction:column; align-items:flex-start; gap:8px;}
+}
+
+/* Small phones */
+@media (max-width:400px){
+  body{font-size:16.5px;}
+  section{padding:56px 15px;}
+  .site-nav a{padding:6px 8px; font-size:10.5px;}
+  .page-hero h1{font-size:clamp(28px,10vw,40px);}
+  .card .card-img{aspect-ratio:5/4;}
+  .eyebrow{font-size:10.5px;}
+}
+
+/* Landscape phones — keep nav from eating too much vertical space */
+@media (max-width:900px) and (max-height:480px) and (orientation:landscape){
+  .site-nav{position:absolute; top:10px;}
+  .page-hero{min-height:auto; padding-top:90px;}
+}

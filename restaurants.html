@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Куда сходить поесть — Дашуля и Я</title>
+<meta name="description" content="Рестораны и кафе Калининграда, которые подойдут для свидания">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .place-icon{width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg, #141a44, #0a0e28);}
+  .place-icon svg{width:40%; height:40%; fill:none; stroke:var(--gold); stroke-width:1.15; opacity:.9;}
+</style>
+</head>
+<body>
+
+<canvas id="sky-bg"></canvas>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="vignette"></div>
+<svg id="grain" xmlns="http://www.w3.org/2000/svg">
+  <filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#grainFilter)"/>
+</svg>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav class="site-nav" aria-label="Навигация по сайту">
+  <a href="index.html">Карта</a>
+  <a href="love.html">Любовь</a>
+  <a href="places.html">Места</a>
+  <a href="restaurants.html" class="active">Рестораны</a>
+</nav>
+
+<div class="content">
+
+  <section class="page-hero">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="star-glyph">✧</span> Гастрономическая карта</div>
+    <h1 class="reveal d1">Куда сходить поесть</h1>
+    <p class="sub reveal d2">Несколько мест Калининграда с хорошей атмосферой,для ужина с тобой,кофе после прогулки или особого повода,например свидание?</p>
+  </section>
+
+  <section>
+    <div class="eyebrow reveal"><span class="star-glyph">✧</span> На вечер</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.6vw,34px); max-width:600px; margin-bottom:36px;">Для настоящего ужина</h2>
+
+    <div class="card-grid">
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/seasons.jpg" alt="Seasons"></div>
+        <div class="card-body">
+          <span class="card-tag">Балтийская кухня</span>
+          <h3>Seasons</h3>
+          <p>Модный ресторан новой кухни Балтийского региона: открытая кухня,испанский гриль,дровяная печь и панорамные окна на одну из центральных улиц.</p>
+          <div class="card-meta">формат гастрономического театра</div>
+        </div>
+      </div>
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/madame-bouche.jpg" alt="Мадам Буше"></div>
+        <div class="card-body">
+          <span class="card-tag">Французская кухня</span>
+          <h3>Мадам Буше</h3>
+          <p>Уютное место с французским меню из тех,где хочется задержаться подольше часто фигурирует в подборках лучших мест для романтического ужина.</p>
+          <div class="card-meta">бронируйте столик заранее на выходные</div>
+        </div>
+      </div>
+
+      <div class="card reveal d2">
+        <div class="card-img"><img src="images/tetka-fisher.jpg" alt="Тётка Фишер"></div>
+        <div class="card-body">
+          <span class="card-tag">Рыба и морепродукты</span>
+          <h3>Тётка Фишер</h3>
+          <p>Место, где рыба и морепродукты в центре меню что логично для приморского города простая,честная кухня без лишней вычурности.</p>
+          <div class="card-meta">хорош для неспешного вечера вдвоём,хоть я и не люблю рыбу</div>
+        </div>
+      </div>
+
+      <div class="card reveal d2">
+        <div class="card-img"><img src="images/shteindamm-99.jpg" alt="Штайндамм, 99"></div>
+        <div class="card-body">
+          <span class="card-tag">История места</span>
+          <h3>Штайндамм, 99</h3>
+          <p>Ресторан в доме на одной из старейших улиц города — историчности добавляет само расположение. Шаговая доступность от острова Канта.</p>
+          <div class="card-meta">удобно совместить с прогулкой по центру</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow reveal"><span class="star-glyph">✧</span> На день</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.6vw,34px); max-width:600px; margin-bottom:36px;">Кофе, десерты и спокойные разговоры</h2>
+
+    <div class="card-grid">
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/anna-francevna.jpg" alt="Анна Францевна"></div>
+        <div class="card-body">
+          <span class="card-tag">Кофе и десерты</span>
+          <h3>Анна Францевна</h3>
+          <p>Гастроном с кафе — свежая выпечка (в том числе необычная, вроде пирожков с горохом), кофе и итальянские специалитеты. Хорош для дневного свидания.</p>
+          <div class="card-meta">удобный формат «зайти на кофе»</div>
+        </div>
+      </div>
+
+      <div class="card reveal d1">
+        <div class="card-img"><img src="images/12-stulyev.jpg" alt="12 стульев"></div>
+        <div class="card-body">
+          <span class="card-tag">Арт-кафе</span>
+          <h3>12 стульев</h3>
+          <p>Атмосферное место в Доме актёра — интерьер похож на антикварную лавку. Хорошо подойдёт для тихого разговора и первых свиданий, когда нужен повод завязать беседу.</p>
+          <div class="card-meta">камерно, негромко, с историей</div>
+        </div>
+      </div>
+
+      <div class="card reveal d2">
+        <div class="card-img"><img src="images/dolce-vita.jpg" alt="Dolce Vita"></div>
+        <div class="card-body">
+          <span class="card-tag">Итальянская кухня</span>
+          <h3>Dolce Vita</h3>
+          <p>Атмосфера семейной траттории: тёплый свет, диваны, зелень на окнах. Просто и по-домашнему уютно — без лишнего пафоса.</p>
+          <div class="card-meta">хорошо для расслабленного вечера</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="source-note reveal d3">Актуальные часы работы, меню и цены лучше проверять перед визитом,рестораны иногда меняют график и карту.</p>
+  </section>
+
+  <section class="closing">
+    <p class="big reveal">Хотя, если честно, вкуснее всего твоя еда,особенно смесь</p>
+    <div class="signature reveal d1">всегда твой Димитрий</div>
+    <div class="credit">карта нашего неба · страница четвёртая</div>
+  </section>
+
+</div>
+
+<script src="shared.js"></script>
+</body>
+</html>
